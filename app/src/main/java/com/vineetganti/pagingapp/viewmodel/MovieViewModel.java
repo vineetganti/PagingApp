@@ -22,21 +22,18 @@ public class MovieViewModel extends ViewModel {
     }
 
     private void init() {
-        // Defining the paging source
-        MoviePagingSource moviePagingSource = new MoviePagingSource();
-
         Pager<Integer, Movie> pager = new Pager(
                 new PagingConfig(
                         20,
                         20,
                         false,
                         20,
-                        20*499
+                        20 * 499
                 ),
-                () -> moviePagingSource);
+                MoviePagingSource::new);
         // Flowable
         moviePagingDataFlowable = PagingRx.getFlowable(pager);
         CoroutineScope coroutineScope = ViewModelKt.getViewModelScope(this);
-        PagingRx.cachedIn(moviePagingDataFlowable, coroutineScope);
+        moviePagingDataFlowable = PagingRx.cachedIn(moviePagingDataFlowable, coroutineScope);
     }
 }

@@ -54,6 +54,8 @@ dependencies {
     implementation("androidx.paging:paging-runtime:3.3.2")
     implementation("androidx.paging:paging-rxjava3:3.3.2")
 
+    // RxJava Android
+    implementation("io.reactivex.rxjava3:rxandroid:3.0.2")
 
     // Dagger Hilt
     implementation("com.google.dagger:hilt-android:2.51.1")
@@ -64,8 +66,7 @@ dependencies {
     annotationProcessor ("com.github.bumptech.glide:compiler:4.14.2")
 
     //LifeCycle
-    val lifecycle_version = "2.10.0"
-    val arch_version = "2.2.0"
+    val lifecycle_version = "2.8.7"
 
     // ViewModel
     implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:${lifecycle_version}")

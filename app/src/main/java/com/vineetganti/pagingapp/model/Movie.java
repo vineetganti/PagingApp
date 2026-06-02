@@ -45,8 +45,14 @@ public class Movie {
 
     @Override
     public boolean equals(Object o) {
-        if (o == this) return true;
-        if (o == null) return false;
-        return false;
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Movie movie = (Movie) o;
+        return id == movie.id && Objects.equals(posterPath, movie.posterPath) && Objects.equals(voteAverage, movie.voteAverage);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, posterPath, voteAverage);
     }
 }

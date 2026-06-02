@@ -32,7 +32,7 @@ public class MoviesAdapter extends PagingDataAdapter<Movie, MoviesAdapter.MovieV
 
     @Override
     public int getItemViewType(int position) {
-        return position == getItemCount() ? MOVIE_ITEM : LOADING_ITEM;
+        return MOVIE_ITEM;
     }
 
     @Override
